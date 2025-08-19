@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tic Tac Toe Board</title>
+<style>
+  :root{
+    --cell-size: 120px;   /* change this to resize the board */
+    --line: #333;
+    --gap: 0;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: "Georgia", serif;
+    background: #fafafa;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .wrap{
+    text-align:center;
+  }
+
+  h2{
+    margin:0 0 18px;
+    font-size:22px;
+    letter-spacing:0.5px;
+  }
+
+  /* Board container */
+  .board{
+    display:grid;
+    grid-template-columns: repeat(3, var(--cell-size));
+    grid-template-rows:    repeat(3, var(--cell-size));
+    gap: var(--gap);
+    user-select: none;
+    background: white;
+    /* subtle shadow */
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  }
+
+  /* Each cell provides right & bottom lines to form the interior grid lines */
+  .cell{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:48px;
+    cursor:pointer;
+    /* draw the internal lines: right and bottom */
+    border-right: 4px solid var(--line);
+    border-bottom: 4px solid var(--line);
+    background: transparent;
+  }
+
+  /* Remove right border on the right edge cells (3,6,9) */
+  .cell:nth-child(3),
+  .cell:nth-child(6),
+  .cell:nth-child(9){
+    border-right: none;
+  }
+
+  /* Remove bottom border on the bottom row cells (7,8,9) */
+  .cell:nth-child(7),
+  .cell:nth-child(8),
+  .cell:nth-child(9){
+    border-bottom: none;
+  }
+
+  /* Optional hover effect */
+  .cell:hover{
+    background: rgba(0,0,0,0.03);
+  }
+
+  /* responsive: shrink board on small screens */
+  @media (max-width:420px){
+    :root{ --cell-size: 90px; }
+    .cell{ font-size:40px; }
+  }
+  @media (max-width:340px){
+    :root{ --cell-size: 70px; }
+    .cell{ font-size:32px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>Tic Tac Toe</h2>
+
+    <div class="board" id="board">
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+      <div class="cell" data-cell></div>
+    </div>
+  </div>
+
+  <!-- Optional JavaScript to play (simple X/O toggle) -->
+  <script>
+    const cells = document.querySelectorAll('[data-cell]');
+    let xTurn = true;
+
+    cells.forEach(cell => {
+      cell.addEventListener('click', function handler(e){
+        // don't overwrite a cell
+        if (cell.textContent.trim() !== "") return;
+        cell.textContent = xTurn ? 'X' : 'O';
+        xTurn = !xTurn;
+      });
+    });
+  </script>
+</body>
+</html>
